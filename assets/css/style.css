@@ -1,0 +1,44 @@
+body {
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    padding: 20px;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table th {
+    text-align: center;
+}
+
+.table td {
+    text-align: center;
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.table-responsive {
+    border-radius: 8px;
+}
