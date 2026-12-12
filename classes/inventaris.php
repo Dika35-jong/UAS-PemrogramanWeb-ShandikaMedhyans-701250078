@@ -10,13 +10,31 @@ class Inventaris {
         $this->conn = $database->connect();
     }
 
-    // Method menampilkan semua barang
+    // Menampilkan semua barang
     public function tampilBarang() {
         $sql = "SELECT * FROM barang ORDER BY id DESC";
         return $this->conn->query($sql);
     }
 
-    // Method menambahkan barang
+    // Menghitung total jenis barang
+    public function totalJenisBarang() {
+        $sql = "SELECT COUNT(*) AS total FROM barang";
+        $result = $this->conn->query($sql);
+        $data = $result->fetch_assoc();
+
+        return $data['total'];
+    }
+
+    // Menghitung seluruh stok barang
+    public function totalStokBarang() {
+        $sql = "SELECT SUM(jumlah) AS total FROM barang";
+        $result = $this->conn->query($sql);
+        $data = $result->fetch_assoc();
+
+        return $data['total'] ?? 0;
+    }
+
+    // Menambahkan barang
     public function tambahBarang($nama, $kategori, $jumlah, $harga, $tanggal) {
 
         if (trim($nama) === "" || trim($kategori) === "") {
@@ -38,7 +56,7 @@ class Inventaris {
         return $stmt->execute();
     }
 
-    // Method menghapus barang
+    // Menghapus barang
     public function hapusBarang($id) {
         $stmt = $this->conn->prepare(
             "DELETE FROM barang WHERE id = ?"
@@ -48,7 +66,7 @@ class Inventaris {
         return $stmt->execute();
     }
 
-    // Method menentukan status stok
+    // Menentukan status stok
     public function statusStok($jumlah) {
         if ($jumlah == 0) {
             return "Habis";
@@ -59,7 +77,7 @@ class Inventaris {
         }
     }
 
-    // Method mengambil barang berdasarkan ID
+    // Mengambil barang berdasarkan ID
     public function getBarangById($id) {
         $stmt = $this->conn->prepare(
             "SELECT * FROM barang WHERE id = ?"
@@ -72,7 +90,7 @@ class Inventaris {
         return $result->fetch_assoc();
     }
 
-    // Method mengedit barang
+    // Mengedit barang
     public function editBarang($id, $nama, $kategori, $jumlah, $harga, $tanggal) {
         $stmt = $this->conn->prepare(
             "UPDATE barang SET
@@ -97,7 +115,7 @@ class Inventaris {
         return $stmt->execute();
     }
 
-    // Method mencari barang berdasarkan nama
+    // Mencari barang berdasarkan nama
     public function cariBarang($keyword) {
         $keyword = "%" . $keyword . "%";
 
@@ -113,12 +131,12 @@ class Inventaris {
         return $stmt->get_result();
     }
 
-    // Method menutup koneksi database
+    // Menutup koneksi database
     public function tutupKoneksi() {
         $this->conn->close();
     }
 
-    // Method menentukan keterangan kategori
+    // Menentukan keterangan kategori
     public function keteranganKategori($kategori) {
         switch ($kategori) {
             case "Elektronik":
