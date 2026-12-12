@@ -2,7 +2,14 @@
 require_once "classes/Inventaris.php";
 
 $inventaris = new Inventaris();
-$dataBarang = $inventaris->tampilBarang();
+
+$keyword = isset($_GET['cari']) ? trim($_GET['cari']) : "";
+
+if ($keyword != "") {
+    $dataBarang = $inventaris->cariBarang($keyword);
+} else {
+    $dataBarang = $inventaris->tampilBarang();
+}
 ?>
 
 <!DOCTYPE html>
@@ -30,6 +37,26 @@ $dataBarang = $inventaris->tampilBarang();
             <a href="tambah.php" class="btn btn-success mb-3">
                 + Tambah Barang
             </a>
+            
+<form method="GET" action="" class="mb-3">
+    <div class="input-group">
+        <input
+            type="text"
+            name="cari"
+            class="form-control"
+            placeholder="Cari nama barang..."
+            value="<?= htmlspecialchars($keyword); ?>"
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Cari
+        </button>
+
+        <a href="index.php" class="btn btn-secondary">
+            Reset
+        </a>
+    </div>
+</form>
 
             <div class="table-responsive">
                 <table class="table table-bordered table-striped">
